@@ -23,6 +23,18 @@ const TYPE_LABEL = { suv: "SUV", pickup: "4x4 pickup", van: "Van and MPV", compa
 const $ = (sel, ctx = document) => ctx.querySelector(sel);
 const $$ = (sel, ctx = document) => [...ctx.querySelectorAll(sel)];
 
+/* ---------- Photos: show a photo when it loads, keep the drawing if it does not ---------- */
+function initPhotos(root = document) {
+  $$("img[data-photo]", root).forEach((img) => {
+    const ok = () => img.parentElement && img.parentElement.classList.add("has-photo");
+    const fail = () => img.remove();
+    if (img.complete) { img.naturalWidth ? ok() : fail(); return; }
+    img.addEventListener("load", ok, { once: true });
+    img.addEventListener("error", fail, { once: true });
+  });
+}
+initPhotos();
+
 /* ---------- Header: sticky shadow, mobile menu, active link ---------- */
 const header = $("#header");
 const nav = $("#nav");
@@ -68,6 +80,7 @@ function carCard(car) {
       <div class="car__photo">
         ${car.badge ? `<span class="car__badge">${car.badge}</span>` : ""}
         <svg role="img" aria-label="${car.name}" style="color:${car.color}"><use href="#car-${car.shape}"${stroke}/></svg>
+        <img class="photo" src="images/cars/${car.id}.jpg" alt="${car.year} ${car.name}" data-photo>
       </div>
       <div class="car__body">
         <h3 class="car__title">${car.name}</h3>
@@ -89,6 +102,7 @@ function renderCars(filter = "all") {
   const list = filter === "all" ? CARS : CARS.filter((c) => c.type === filter);
   grid.innerHTML = list.map(carCard).join("");
   emptyMsg.hidden = list.length > 0;
+  initPhotos(grid);
   $$(".filter").forEach((btn) => {
     const active = btn.dataset.filter === filter;
     btn.classList.toggle("is-active", active);
