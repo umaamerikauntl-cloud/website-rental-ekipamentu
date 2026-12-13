@@ -124,14 +124,17 @@
 
     <!-- 2. Hero -->
     <section class="hero" id="home">
+      <div class="hero__bg" aria-hidden="true">
+        <img src="images/hero-road.jpg" alt="" onerror="this.onerror=null;this.src='images/cars/hero.jpg'">
+      </div>
       <div class="container hero__inner">
         <div class="hero__content reveal">
-          <p class="overline">Car rental in Dili and across Timor-Leste</p>
+          <p class="hero__pill"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Car rental in Dili and across Timor-Leste</p>
           <h1 class="hero__title">Rent a reliable car <span>for every road</span></h1>
           <p class="hero__text">Sedans for the city, 4x4s for the mountains, vans for groups. Clean, serviced cars with clear daily prices and delivery to your hotel or the airport.</p>
           <div class="hero__buttons">
             <a href="#cars" class="btn btn--primary btn--lg">See our cars</a>
-            <a href="#contact" class="btn btn--secondary btn--lg">Ask for a quote</a>
+            <a href="#contact" class="btn btn--ghost btn--lg">Ask for a quote</a>
           </div>
           <ul class="trust">
             <li class="trust__item">
@@ -148,20 +151,14 @@
             </li>
           </ul>
         </div>
-
-        <div class="hero__visual reveal" aria-hidden="true">
-          <svg class="hero__hills" viewBox="0 0 600 260" preserveAspectRatio="none">
-            <path d="M0 200 L90 120 L160 170 L260 70 L360 160 L440 100 L600 190 V260 H0Z" fill="#DCE6F5"/>
-            <path d="M0 230 L120 170 L220 210 L330 150 L450 200 L600 160 V260 H0Z" fill="#C9D8F0"/>
-          </svg>
-          <svg class="hero__sun" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="#FDE68A"/></svg>
-          <svg class="hero__car hero__car--back"><use href="#car-pickup"/></svg>
-          <svg class="hero__car hero__car--front"><use href="#car-suv"/></svg>
-          <img class="photo hero__photo" src="images/cars/hero.jpg" alt="" data-photo>
-        </div>
       </div>
+      <svg class="hero__wave" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 70 C 220 140 420 10 720 50 C 1000 88 1220 130 1440 60 V140 H0 Z"/>
+      </svg>
+    </section>
 
-      <!-- Quick booking panel -->
+    <!-- Quick booking panel -->
+    <div class="search-band">
       <div class="container">
         <form class="search reveal" id="searchForm" aria-label="Check availability">
           <div class="field">
@@ -194,7 +191,7 @@
           <button type="submit" class="btn btn--primary search__btn">Check cars</button>
         </form>
       </div>
-    </section>
+    </div>
 
     <!-- 3. About us / our story -->
     <section class="section about" id="about">
