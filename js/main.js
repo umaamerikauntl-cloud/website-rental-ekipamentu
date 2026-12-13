@@ -18,7 +18,24 @@ const CARS = [
   { id: "yaris",   name: "Toyota Yaris",               year: 2022, type: "compact", shape: "compact", color: "#0F766E", seats: 5,  gear: "Automatic", fuel: "Petrol", price: 45 },
 ];
 
-const TYPE_LABEL = { suv: "SUV", pickup: "4x4 pickup", van: "Van and MPV", compact: "Compact" };
+/* ---------- Language ---------- */
+const LANGS = ["en", "tet", "id"];
+const HTML_LANG = { en: "en", tet: "tet", id: "id" };
+let lang = (() => {
+  const saved = localStorage.getItem("lang");
+  if (LANGS.includes(saved)) return saved;
+  const nav = (navigator.language || "en").toLowerCase();
+  if (nav.startsWith("id") || nav.startsWith("in")) return "id";
+  if (nav.startsWith("tet")) return "tet";
+  return "en";
+})();
+
+// t("car.seats", { n: 5 }) -> "5 seats" in the current language (falls back to English)
+function t(key, vars = {}) {
+  const str = (window.I18N[lang] && window.I18N[lang][key]) ?? window.I18N.en[key] ?? key;
+  return str.replace(/\{(\w+)\}/g, (_, v) => (v in vars ? vars[v] : `{${v}}`));
+}
+const typeLabel = (type) => t(`type.${type}`);
 
 const $ = (sel, ctx = document) => ctx.querySelector(sel);
 const $$ = (sel, ctx = document) => [...ctx.querySelectorAll(sel)];
@@ -47,7 +64,7 @@ onScroll();
 function setMenu(open) {
   nav.classList.toggle("is-open", open);
   navToggle.setAttribute("aria-expanded", String(open));
-  navToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  navToggle.setAttribute("aria-label", t(open ? "menu.close" : "menu.open"));
   $("use", navToggle).setAttribute("href", open ? "#i-close" : "#i-menu");
 }
 navToggle.addEventListener("click", () => setMenu(!nav.classList.contains("is-open")));
@@ -78,27 +95,29 @@ function carCard(car) {
   return `
     <article class="car" data-type="${car.type}">
       <div class="car__photo">
-        ${car.badge ? `<span class="car__badge">${car.badge}</span>` : ""}
+        ${car.badge ? `<span class="car__badge">${t(`badge.${car.badge}`)}</span>` : ""}
         <svg role="img" aria-label="${car.name}" style="color:${car.color}"><use href="#car-${car.shape}"${stroke}/></svg>
         <img class="photo" src="images/cars/${car.id}.jpg" alt="${car.year} ${car.name}" data-photo>
       </div>
       <div class="car__body">
         <h3 class="car__title">${car.name}</h3>
-        <p class="car__sub">${car.year} · ${TYPE_LABEL[car.type]}</p>
+        <p class="car__sub">${car.year} · ${typeLabel(car.type)}</p>
         <ul class="car__specs">
-          <li><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg>${car.seats} seats</li>
-          <li><svg class="icon" aria-hidden="true"><use href="#i-gear"/></svg>${car.gear}</li>
-          <li><svg class="icon" aria-hidden="true"><use href="#i-fuel"/></svg>${car.fuel}</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg>${t("car.seats", { n: car.seats })}</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-gear"/></svg>${t(`gear.${car.gear}`)}</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-fuel"/></svg>${t(`fuel.${car.fuel}`)}</li>
         </ul>
         <div class="car__foot">
-          <p class="car__price">$${car.price} <small>/ day</small></p>
-          <button class="btn btn--primary" data-book="${car.id}">Book</button>
+          <p class="car__price">$${car.price} <small>${t("car.perDay")}</small></p>
+          <button class="btn btn--primary" data-book="${car.id}">${t("car.book")}</button>
         </div>
       </div>
     </article>`;
 }
 
-function renderCars(filter = "all") {
+let currentFilter = "all";
+function renderCars(filter = currentFilter) {
+  currentFilter = filter;
   const list = filter === "all" ? CARS : CARS.filter((c) => c.type === filter);
   grid.innerHTML = list.map(carCard).join("");
   emptyMsg.hidden = list.length > 0;
@@ -115,10 +134,14 @@ $$("[data-filter-link]").forEach((link) =>
   link.addEventListener("click", () => renderCars(link.dataset.filterLink))
 );
 
-carSelect.insertAdjacentHTML(
-  "beforeend",
-  CARS.map((c) => `<option value="${c.id}">${c.name} ($${c.price} / day)</option>`).join("")
-);
+function fillCarSelect() {
+  const value = carSelect.value;
+  carSelect.innerHTML =
+    `<option value="">${t("b.notsure")}</option>` +
+    CARS.map((c) => `<option value="${c.id}">${c.name} ($${c.price} ${t("car.perDay")})</option>`).join("");
+  carSelect.value = value;
+}
+fillCarSelect();
 
 grid.addEventListener("click", (e) => {
   const btn = e.target.closest("[data-book]");
@@ -165,7 +188,7 @@ $("#searchForm").addEventListener("submit", (e) => {
   $("#bEnd").value = $("#sEnd").value;
   const loc = $("#sLocation").value;
   const msg = $("#bMessage");
-  if (!msg.value) msg.value = `Pickup: ${loc}`;
+  if (!msg.value) msg.value = t("prefill.pickup", { loc: $("#sLocation").selectedOptions[0].textContent });
   updateEstimate();
   $("#cars").scrollIntoView({ behavior: "smooth" });
 });
@@ -181,8 +204,8 @@ function updateEstimate() {
   const days = start && end ? dayCount(start, end) : 0;
   if (!car || days < 1) { estimate.innerHTML = ""; return; }
   estimate.innerHTML =
-    `${car.name}, ${days} day${days > 1 ? "s" : ""}: <strong>$${(car.price * days).toLocaleString("en-US")}</strong> estimated. ` +
-    `Weekly and monthly rentals get a lower rate; we confirm the final price.`;
+    `${car.name}, ${days === 1 ? t("est.days1") : t("est.days", { n: days })}: ` +
+    `<strong>$${(car.price * days).toLocaleString("en-US")}</strong> ${t("est.note")}`;
 }
 ["#bCar", "#bStart", "#bEnd"].forEach((id) => $(id).addEventListener("change", updateEstimate));
 
@@ -207,11 +230,11 @@ function setError(input, message) {
 function validate() {
   let ok = true;
   const checks = [
-    ["#bName", (v) => v.trim().length >= 2, "Enter your name."],
-    ["#bPhone", (v) => /^[+\d][\d\s-]{6,}$/.test(v.trim()), "Enter a phone or WhatsApp number."],
-    ["#bEmail", (v) => !v || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v), "Enter a valid email or leave it empty."],
-    ["#bStart", (v) => Boolean(v), "Choose a pickup date."],
-    ["#bEnd", (v) => Boolean(v) && v > $("#bStart").value, "Return date must be after pickup."],
+    ["#bName", (v) => v.trim().length >= 2, t("err.name")],
+    ["#bPhone", (v) => /^[+\d][\d\s-]{6,}$/.test(v.trim()), t("err.phone")],
+    ["#bEmail", (v) => !v || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v), t("err.email")],
+    ["#bStart", (v) => Boolean(v), t("err.start")],
+    ["#bEnd", (v) => Boolean(v) && v > $("#bStart").value, t("err.end")],
   ];
   checks.forEach(([sel, test, msg]) => {
     const input = $(sel);
@@ -230,7 +253,7 @@ form.addEventListener("submit", (e) => {
   e.preventDefault();
   status.classList.remove("is-error");
   if (!validate()) {
-    status.textContent = "Please fix the fields marked in red.";
+    status.textContent = t("err.fix");
     status.classList.add("is-error");
     return;
   }
@@ -247,7 +270,7 @@ form.addEventListener("submit", (e) => {
   ].filter(Boolean);
 
   window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`, "_blank", "noopener");
-  status.textContent = "WhatsApp opened with your request. Press send there and we will reply soon.";
+  status.textContent = t("ok.sent");
 });
 
 /* ---------- Scroll reveal and counters ---------- */
@@ -280,3 +303,26 @@ const counterObserver = new IntersectionObserver((entries, obs) => {
 $$("[data-count]").forEach((el) => counterObserver.observe(el));
 
 $("#year").textContent = new Date().getFullYear();
+
+/* ---------- Language switcher ---------- */
+function applyLang(next) {
+  lang = LANGS.includes(next) ? next : "en";
+  localStorage.setItem("lang", lang);
+  document.documentElement.lang = HTML_LANG[lang];
+  $$("[data-i18n]").forEach((el) => (el.textContent = t(el.dataset.i18n)));
+  $$("[data-i18n-html]").forEach((el) => (el.innerHTML = t(el.dataset.i18nHtml)));
+  $$("[data-i18n-placeholder]").forEach((el) => (el.placeholder = t(el.dataset.i18nPlaceholder)));
+  $$(".lang__btn").forEach((btn) => {
+    const active = btn.dataset.lang === lang;
+    btn.classList.toggle("is-active", active);
+    btn.setAttribute("aria-pressed", String(active));
+  });
+  navToggle.setAttribute("aria-label", t(nav.classList.contains("is-open") ? "menu.close" : "menu.open"));
+  renderCars();
+  fillCarSelect();
+  updateEstimate();
+  $$(".field.has-error input, .field.has-error select").forEach((el) => setError(el, ""));
+  status.textContent = "";
+}
+$$(".lang__btn").forEach((btn) => btn.addEventListener("click", () => applyLang(btn.dataset.lang)));
+applyLang(lang);

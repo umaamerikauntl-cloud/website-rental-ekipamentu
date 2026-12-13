@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TimorDrive | Car rental in Timor-Leste</title>
+  <title data-i18n="meta.title">TimorDrive | Car rental in Timor-Leste</title>
   <meta name="description" content="Rent well-maintained cars, SUVs and 4x4 pickups in Dili and across Timor-Leste. Daily, weekly and monthly rates.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -86,7 +86,7 @@
     </symbol>
   </svg>
 
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
 
   <!-- 1. Navbar / header -->
   <header class="header" id="header">
@@ -98,21 +98,26 @@
 
       <nav class="nav" id="nav" aria-label="Main">
         <ul class="nav__list">
-          <li><a href="#home" class="nav__link is-active">Home</a></li>
-          <li><a href="#about" class="nav__link">About us</a></li>
-          <li><a href="#cars" class="nav__link">Our cars</a></li>
-          <li><a href="#why" class="nav__link">Why us</a></li>
-          <li><a href="#contact" class="nav__link">Contact</a></li>
+          <li><a href="#home" class="nav__link is-active" data-i18n="nav.home">Home</a></li>
+          <li><a href="#about" class="nav__link" data-i18n="nav.about">About us</a></li>
+          <li><a href="#cars" class="nav__link" data-i18n="nav.cars">Our cars</a></li>
+          <li><a href="#why" class="nav__link" data-i18n="nav.why">Why us</a></li>
+          <li><a href="#contact" class="nav__link" data-i18n="nav.contact">Contact</a></li>
         </ul>
-        <a href="#contact" class="btn btn--primary nav__cta-mobile">Book a car</a>
+        <a href="#contact" class="btn btn--primary nav__cta-mobile" data-i18n="cta.book">Book a car</a>
       </nav>
 
       <div class="header__actions">
+        <div class="lang" role="group" aria-label="Language / Lian / Bahasa">
+          <button type="button" class="lang__btn is-active" data-lang="en" aria-pressed="true" title="English">EN</button>
+          <button type="button" class="lang__btn" data-lang="tet" aria-pressed="false" title="Tetun">TET</button>
+          <button type="button" class="lang__btn" data-lang="id" aria-pressed="false" title="Bahasa Indonesia">ID</button>
+        </div>
         <a href="tel:+67077000000" class="header__phone">
           <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>
           +670 7700 0000
         </a>
-        <a href="#contact" class="btn btn--primary header__cta">Book a car</a>
+        <a href="#contact" class="btn btn--primary header__cta" data-i18n="cta.book">Book a car</a>
         <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
           <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
         </button>
@@ -130,25 +135,25 @@
       </div>
       <div class="container hero__inner">
         <div class="hero__content reveal">
-          <p class="hero__pill"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Car rental in Dili and across Timor-Leste</p>
-          <h1 class="hero__title">Rent a reliable car <span>for every road</span></h1>
-          <p class="hero__text">Sedans for the city, 4x4s for the mountains, vans for groups. Clean, serviced cars with clear daily prices and delivery to your hotel or the airport.</p>
+          <p class="hero__pill"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span data-i18n="hero.pill">Car rental in Dili and across Timor-Leste</span></p>
+          <h1 class="hero__title" data-i18n-html="hero.title">Rent a reliable car <span>for every road</span></h1>
+          <p class="hero__text" data-i18n="hero.text">Sedans for the city, 4x4s for the mountains, vans for groups. Clean, serviced cars with clear daily prices and delivery to your hotel or the airport.</p>
           <div class="hero__buttons">
-            <a href="#cars" class="btn btn--primary btn--lg">See our cars</a>
-            <a href="#contact" class="btn btn--ghost btn--lg">Ask for a quote</a>
+            <a href="#cars" class="btn btn--primary btn--lg" data-i18n="hero.see">See our cars</a>
+            <a href="#contact" class="btn btn--ghost btn--lg" data-i18n="hero.quote">Ask for a quote</a>
           </div>
           <ul class="trust">
             <li class="trust__item">
               <svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>
-              <div><strong>Insured</strong><span>Every rental</span></div>
+              <div><strong data-i18n="trust.insured">Insured</strong><span data-i18n="trust.every">Every rental</span></div>
             </li>
             <li class="trust__item">
               <svg class="icon" aria-hidden="true"><use href="#i-plane"/></svg>
-              <div><strong>Airport pickup</strong><span>Nicolau Lobato</span></div>
+              <div><strong data-i18n="trust.airport">Airport pickup</strong><span>Nicolau Lobato</span></div>
             </li>
             <li class="trust__item">
               <svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>
-              <div><strong>7 days</strong><span>A week</span></div>
+              <div><strong data-i18n="trust.days">7 days</strong><span data-i18n="trust.week">A week</span></div>
             </li>
           </ul>
         </div>
@@ -163,33 +168,33 @@
       <div class="container">
         <form class="search reveal" id="searchForm" aria-label="Check availability">
           <div class="field">
-            <label for="sLocation">Pickup location</label>
+            <label for="sLocation" data-i18n="s.location">Pickup location</label>
             <select id="sLocation" name="location">
-              <option>Dili city</option>
-              <option>Dili airport (Nicolau Lobato)</option>
+              <option data-i18n="loc.dili">Dili city</option>
+              <option data-i18n="loc.airport">Dili airport (Nicolau Lobato)</option>
               <option>Baucau</option>
-              <option>Hotel delivery in Dili</option>
+              <option data-i18n="loc.hotel">Hotel delivery in Dili</option>
             </select>
           </div>
           <div class="field">
-            <label for="sStart">Pickup date</label>
+            <label for="sStart" data-i18n="s.start">Pickup date</label>
             <input type="date" id="sStart" name="start" required>
           </div>
           <div class="field">
-            <label for="sEnd">Return date</label>
+            <label for="sEnd" data-i18n="s.end">Return date</label>
             <input type="date" id="sEnd" name="end" required>
           </div>
           <div class="field">
-            <label for="sType">Car type</label>
+            <label for="sType" data-i18n="s.type">Car type</label>
             <select id="sType" name="type">
-              <option value="all">Any type</option>
-              <option value="suv">SUV</option>
-              <option value="pickup">4x4 pickup</option>
-              <option value="van">Van and MPV</option>
-              <option value="compact">Compact</option>
+              <option value="all" data-i18n="type.all">Any type</option>
+              <option value="suv" data-i18n="type.suv">SUV</option>
+              <option value="pickup" data-i18n="type.pickup">4x4 pickup</option>
+              <option value="van" data-i18n="type.van">Van and MPV</option>
+              <option value="compact" data-i18n="type.compact">Compact</option>
             </select>
           </div>
-          <button type="submit" class="btn btn--primary search__btn">Check cars</button>
+          <button type="submit" class="btn btn--primary search__btn" data-i18n="s.check">Check cars</button>
         </form>
       </div>
     </div>
@@ -203,23 +208,23 @@
               <svg class="about__car" aria-hidden="true"><use href="#car-pickup"/></svg>
               <img class="photo about__photo" src="images/cars/hilux.jpg" alt="Toyota Hilux 4x4" data-photo>
             </div>
-            <p>Our first car was one Toyota Hilux, rented to aid workers driving to Maubisse.</p>
+            <p data-i18n="about.caption">Our first car was one Toyota Hilux, rented to aid workers driving to Maubisse.</p>
           </div>
           <div class="about__card about__card--stat">
             <strong>2016</strong>
-            <span>Started in Dili</span>
+            <span data-i18n="about.started">Started in Dili</span>
           </div>
         </div>
 
         <div class="about__content reveal">
-          <p class="overline">About us</p>
-          <h2 class="section__title">A local team that knows the roads</h2>
-          <p>TimorDrive started in Dili in 2016 with one pickup and a simple idea: give visitors and local businesses a car they can trust on Timor-Leste's roads, from the Dili seafront to the hills of Ermera and the coast road to Com.</p>
-          <p>We are a family-run company. We service every car in our own workshop, check it before each rental, and answer the phone ourselves. Many of our customers are NGOs, government contractors and families visiting home, and most of them come back.</p>
+          <p class="overline" data-i18n="nav.about">About us</p>
+          <h2 class="section__title" data-i18n="about.title">A local team that knows the roads</h2>
+          <p data-i18n="about.p1">TimorDrive started in Dili in 2016 with one pickup and a simple idea: give visitors and local businesses a car they can trust on Timor-Leste's roads, from the Dili seafront to the hills of Ermera and the coast road to Com.</p>
+          <p data-i18n="about.p2">We are a family-run company. We service every car in our own workshop, check it before each rental, and answer the phone ourselves. Many of our customers are NGOs, government contractors and families visiting home, and most of them come back.</p>
           <ul class="stats">
-            <li><strong data-count="45">0</strong><span>Cars in our fleet</span></li>
-            <li><strong data-count="3200" data-suffix="+">0</strong><span>Rentals completed</span></li>
-            <li><strong data-count="13">0</strong><span>Municipalities driven</span></li>
+            <li><strong data-count="45">0</strong><span data-i18n="stat.fleet">Cars in our fleet</span></li>
+            <li><strong data-count="3200" data-suffix="+">0</strong><span data-i18n="stat.rentals">Rentals completed</span></li>
+            <li><strong data-count="13">0</strong><span data-i18n="stat.muni">Municipalities driven</span></li>
           </ul>
         </div>
       </div>
@@ -230,23 +235,23 @@
       <div class="container">
         <div class="section__head reveal">
           <div>
-            <p class="overline">Our cars</p>
-            <h2 class="section__title">Choose a car for your trip</h2>
-            <p class="section__lead">Prices are per day in US dollars and include insurance and unlimited kilometres. Weekly and monthly rentals get a lower rate.</p>
+            <p class="overline" data-i18n="nav.cars">Our cars</p>
+            <h2 class="section__title" data-i18n="cars.title">Choose a car for your trip</h2>
+            <p class="section__lead" data-i18n="cars.lead">Prices are per day in US dollars and include insurance and unlimited kilometres. Weekly and monthly rentals get a lower rate.</p>
           </div>
           <div class="filters" role="tablist" aria-label="Filter cars by type">
-            <button class="filter is-active" role="tab" aria-selected="true" data-filter="all">All</button>
-            <button class="filter" role="tab" aria-selected="false" data-filter="suv">SUV</button>
-            <button class="filter" role="tab" aria-selected="false" data-filter="pickup">4x4 pickup</button>
-            <button class="filter" role="tab" aria-selected="false" data-filter="van">Van and MPV</button>
-            <button class="filter" role="tab" aria-selected="false" data-filter="compact">Compact</button>
+            <button class="filter is-active" role="tab" aria-selected="true" data-filter="all" data-i18n="filter.all">All</button>
+            <button class="filter" role="tab" aria-selected="false" data-filter="suv" data-i18n="type.suv">SUV</button>
+            <button class="filter" role="tab" aria-selected="false" data-filter="pickup" data-i18n="type.pickup">4x4 pickup</button>
+            <button class="filter" role="tab" aria-selected="false" data-filter="van" data-i18n="type.van">Van and MPV</button>
+            <button class="filter" role="tab" aria-selected="false" data-filter="compact" data-i18n="type.compact">Compact</button>
           </div>
         </div>
 
         <div class="car-grid" id="carGrid">
           <!-- Cards are rendered by js/main.js from the CARS list -->
         </div>
-        <p class="cars__empty" id="carsEmpty" hidden>No cars of this type right now. Contact us and we will find one.</p>
+        <p class="cars__empty" id="carsEmpty" hidden data-i18n="cars.empty">No cars of this type right now. Contact us and we will find one.</p>
       </div>
     </section>
 
@@ -254,40 +259,40 @@
     <section class="section why" id="why">
       <div class="container">
         <div class="section__head section__head--center reveal">
-          <p class="overline">Why choose us</p>
-          <h2 class="section__title">What you get with every rental</h2>
+          <p class="overline" data-i18n="why.over">Why choose us</p>
+          <h2 class="section__title" data-i18n="why.title">What you get with every rental</h2>
         </div>
 
         <div class="features">
           <article class="feature reveal">
             <span class="feature__icon"><svg class="icon" aria-hidden="true"><use href="#i-wrench"/></svg></span>
-            <h3>Serviced cars</h3>
-            <p>Each car is checked in our workshop before it goes out: tyres, brakes, oil and air conditioning.</p>
+            <h3 data-i18n="f1.t">Serviced cars</h3>
+            <p data-i18n="f1.p">Each car is checked in our workshop before it goes out: tyres, brakes, oil and air conditioning.</p>
           </article>
           <article class="feature reveal">
             <span class="feature__icon"><svg class="icon" aria-hidden="true"><use href="#i-tag"/></svg></span>
-            <h3>Clear prices</h3>
-            <p>The daily price includes insurance and unlimited kilometres. No fees added at the counter.</p>
+            <h3 data-i18n="f2.t">Clear prices</h3>
+            <p data-i18n="f2.p">The daily price includes insurance and unlimited kilometres. No fees added at the counter.</p>
           </article>
           <article class="feature reveal">
             <span class="feature__icon"><svg class="icon" aria-hidden="true"><use href="#i-mountain"/></svg></span>
-            <h3>Ready for the hills</h3>
-            <p>Our 4x4s handle the roads to Maubisse, Atauro ferry runs and the south coast in the wet season.</p>
+            <h3 data-i18n="f3.t">Ready for the hills</h3>
+            <p data-i18n="f3.p">Our 4x4s handle the roads to Maubisse, Atauro ferry runs and the south coast in the wet season.</p>
           </article>
           <article class="feature reveal">
             <span class="feature__icon"><svg class="icon" aria-hidden="true"><use href="#i-plane"/></svg></span>
-            <h3>Free delivery in Dili</h3>
-            <p>We bring the car to the airport, your hotel or your office, and collect it when you are done.</p>
+            <h3 data-i18n="f4.t">Free delivery in Dili</h3>
+            <p data-i18n="f4.p">We bring the car to the airport, your hotel or your office, and collect it when you are done.</p>
           </article>
           <article class="feature reveal">
             <span class="feature__icon"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg></span>
-            <h3>Drivers available</h3>
-            <p>Need someone who knows the way? Add a local driver who speaks Tetum, English and Portuguese.</p>
+            <h3 data-i18n="f5.t">Drivers available</h3>
+            <p data-i18n="f5.p">Need someone who knows the way? Add a local driver who speaks Tetum, English and Portuguese.</p>
           </article>
           <article class="feature reveal">
             <span class="feature__icon"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg></span>
-            <h3>Help on the road</h3>
-            <p>Call or WhatsApp us at any hour. If a car has a problem, we send a replacement.</p>
+            <h3 data-i18n="f6.t">Help on the road</h3>
+            <p data-i18n="f6.p">Call or WhatsApp us at any hour. If a car has a problem, we send a replacement.</p>
           </article>
         </div>
       </div>
@@ -298,18 +303,18 @@
       <div class="container">
         <div class="cta-banner reveal">
           <div class="cta-banner__text">
-            <p class="overline overline--light">Book your car</p>
-            <h2>Tell us your dates and we will reply within the hour</h2>
-            <p>Send the form, call us, or message us on WhatsApp. We confirm the car, the price and where to meet you.</p>
+            <p class="overline overline--light" data-i18n="cta.over">Book your car</p>
+            <h2 data-i18n="cta.title">Tell us your dates and we will reply within the hour</h2>
+            <p data-i18n="cta.text">Send the form, call us, or message us on WhatsApp. We confirm the car, the price and where to meet you.</p>
 
             <ul class="contact-list">
               <li>
                 <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>
-                <div><strong>Phone</strong><a href="tel:+67077000000">+670 7700 0000</a></div>
+                <div><strong data-i18n="c.phone">Phone</strong><a href="tel:+67077000000">+670 7700 0000</a></div>
               </li>
               <li>
                 <svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>
-                <div><strong>WhatsApp</strong><a href="https://wa.me/67077000000" target="_blank" rel="noopener">Message us</a></div>
+                <div><strong>WhatsApp</strong><a href="https://wa.me/67077000000" target="_blank" rel="noopener" data-i18n="c.msg">Message us</a></div>
               </li>
               <li>
                 <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>
@@ -317,20 +322,20 @@
               </li>
               <li>
                 <svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>
-                <div><strong>Office</strong><span>Avenida de Portugal, Dili. Open 7:00 to 19:00, every day</span></div>
+                <div><strong data-i18n="c.office">Office</strong><span data-i18n="c.hours">Avenida de Portugal, Dili. Open 7:00 to 19:00, every day</span></div>
               </li>
             </ul>
           </div>
 
           <form class="booking" id="bookingForm" novalidate>
-            <h3>Booking request</h3>
+            <h3 data-i18n="b.title">Booking request</h3>
             <div class="booking__row">
               <div class="field">
-                <label for="bName">Full name</label>
+                <label for="bName" data-i18n="b.name">Full name</label>
                 <input type="text" id="bName" name="name" autocomplete="name" required>
               </div>
               <div class="field">
-                <label for="bPhone">Phone or WhatsApp</label>
+                <label for="bPhone" data-i18n="b.phone">Phone or WhatsApp</label>
                 <input type="tel" id="bPhone" name="phone" autocomplete="tel" required>
               </div>
             </div>
@@ -339,28 +344,28 @@
               <input type="email" id="bEmail" name="email" autocomplete="email">
             </div>
             <div class="field">
-              <label for="bCar">Car</label>
+              <label for="bCar" data-i18n="b.car">Car</label>
               <select id="bCar" name="car">
-                <option value="">Not sure yet</option>
+                <option value="" data-i18n="b.notsure">Not sure yet</option>
               </select>
             </div>
             <div class="booking__row">
               <div class="field">
-                <label for="bStart">Pickup date</label>
+                <label for="bStart" data-i18n="s.start">Pickup date</label>
                 <input type="date" id="bStart" name="start" required>
               </div>
               <div class="field">
-                <label for="bEnd">Return date</label>
+                <label for="bEnd" data-i18n="s.end">Return date</label>
                 <input type="date" id="bEnd" name="end" required>
               </div>
             </div>
             <div class="field">
-              <label for="bMessage">Message (optional)</label>
-              <textarea id="bMessage" name="message" rows="3" placeholder="Pickup place, driver needed, number of passengers"></textarea>
+              <label for="bMessage" data-i18n="b.message">Message (optional)</label>
+              <textarea id="bMessage" name="message" rows="3" placeholder="Pickup place, driver needed, number of passengers" data-i18n-placeholder="b.placeholder"></textarea>
             </div>
             <p class="booking__estimate" id="estimate" aria-live="polite"></p>
             <button type="submit" class="btn btn--primary btn--block btn--lg">
-              Send request on WhatsApp
+              <span data-i18n="b.send">Send request on WhatsApp</span>
               <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
             </button>
             <p class="booking__status" id="bookingStatus" role="status"></p>
@@ -378,7 +383,7 @@
           <svg class="logo__mark" aria-hidden="true"><use href="#logo-mark"/></svg>
           <span class="logo__text">Timor<span>Drive</span></span>
         </a>
-        <p>Car, 4x4 and van rental in Dili and across Timor-Leste since 2016.</p>
+        <p data-i18n="footer.desc">Car, 4x4 and van rental in Dili and across Timor-Leste since 2016.</p>
         <div class="socials">
           <a href="#" aria-label="Facebook"><svg class="icon" aria-hidden="true"><use href="#i-facebook"/></svg></a>
           <a href="#" aria-label="Instagram"><svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg></a>
@@ -387,24 +392,24 @@
       </div>
 
       <div class="footer__col">
-        <h4>Company</h4>
+        <h4 data-i18n="footer.company">Company</h4>
         <ul>
-          <li><a href="#about">About us</a></li>
-          <li><a href="#why">Why us</a></li>
-          <li><a href="#contact">Contact</a></li>
+          <li><a href="#about" data-i18n="nav.about">About us</a></li>
+          <li><a href="#why" data-i18n="nav.why">Why us</a></li>
+          <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
         </ul>
       </div>
       <div class="footer__col">
-        <h4>Rent</h4>
+        <h4 data-i18n="footer.rent">Rent</h4>
         <ul>
-          <li><a href="#cars" data-filter-link="suv">SUVs</a></li>
-          <li><a href="#cars" data-filter-link="pickup">4x4 pickups</a></li>
-          <li><a href="#cars" data-filter-link="van">Vans and MPVs</a></li>
-          <li><a href="#cars" data-filter-link="compact">Compact cars</a></li>
+          <li><a href="#cars" data-filter-link="suv" data-i18n="footer.suvs">SUVs</a></li>
+          <li><a href="#cars" data-filter-link="pickup" data-i18n="footer.pickups">4x4 pickups</a></li>
+          <li><a href="#cars" data-filter-link="van" data-i18n="footer.vans">Vans and MPVs</a></li>
+          <li><a href="#cars" data-filter-link="compact" data-i18n="footer.compact">Compact cars</a></li>
         </ul>
       </div>
       <div class="footer__col">
-        <h4>Contact</h4>
+        <h4 data-i18n="nav.contact">Contact</h4>
         <ul>
           <li><a href="tel:+67077000000">+670 7700 0000</a></li>
           <li><a href="mailto:hello@timordrive.example">hello@timordrive.example</a></li>
@@ -413,10 +418,11 @@
       </div>
     </div>
     <div class="container footer__bottom">
-      <p>&copy; <span id="year">2026</span> TimorDrive. All rights reserved. Car photos: Wikimedia Commons, <a href="credits.html">see credits</a>.</p>
+      <p>&copy; <span id="year">2026</span> TimorDrive. <span data-i18n-html="footer.rights">All rights reserved. Car photos: Wikimedia Commons, <a href="credits.html">see credits</a>.</span></p>
     </div>
   </footer>
 
+  <script src="js/i18n.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

@@ -114,7 +114,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .nav__list { display: flex; gap: var(--space-8); }
 .nav__link {
   position: relative; display: block; padding: var(--space-2) 0;
-  font-size: 14px; line-height: 20px; font-weight: 500; color: var(--ink);
+  font-size: 14px; line-height: 20px; font-weight: 500; color: var(--ink); white-space: nowrap;
   transition: color .2s;
 }
 .nav__link::after {
@@ -128,6 +128,20 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .header__actions { display: flex; align-items: center; gap: var(--space-4); }
 .header__phone { display: inline-flex; align-items: center; gap: var(--space-2); font-size: 14px; font-weight: 600; }
 .header__phone .icon { width: 18px; height: 18px; color: var(--brand); }
+.lang {
+  display: inline-flex; padding: 3px; gap: 2px;
+  border: 1px solid var(--border); border-radius: var(--radius-full); background: var(--surface);
+}
+.lang__btn {
+  height: 28px; min-width: 36px; padding: 0 var(--space-2); border: 0; border-radius: var(--radius-full);
+  background: transparent; color: var(--ink-muted); font-size: 12px; font-weight: 700; letter-spacing: .02em; cursor: pointer;
+  transition: background-color .2s, color .2s;
+}
+.lang__btn:hover { color: var(--ink); }
+.lang__btn.is-active { background: var(--brand); color: var(--ink-inverse); }
+.header:not(.is-scrolled) .lang { background: rgba(255, 255, 255, .12); border-color: rgba(255, 255, 255, .35); }
+.header:not(.is-scrolled) .lang__btn { color: rgba(255, 255, 255, .85); }
+.header:not(.is-scrolled) .lang__btn.is-active { background: #fff; color: var(--ink); }
 .nav-toggle {
   display: none; width: 40px; height: 40px; align-items: center; justify-content: center;
   background: none; border: 1px solid var(--border); border-radius: var(--radius-md); cursor: pointer;
@@ -394,8 +408,13 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .reveal.is-visible { opacity: 1; transform: none; }
 
 /* ---------- Responsive ---------- */
-@media (max-width: 1080px) {
+@media (max-width: 1240px) {
   .header__phone { display: none; }
+  .header__inner { gap: var(--space-6); }
+  .nav__list { gap: var(--space-6); }
+}
+
+@media (max-width: 1080px) {
   .search { grid-template-columns: repeat(2, 1fr); }
   .search__btn { grid-column: 1 / -1; }
   .features, .car-grid { grid-template-columns: repeat(2, 1fr); }
