@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TimorDrive | Car rental in Timor-Leste</title>
+  <meta name="description" content="Rent well-maintained cars, SUVs and 4x4 pickups in Dili and across Timor-Leste. Daily, weekly and monthly rates.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- SVG sprite: car shapes and icons -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <g id="wheel">
+        <circle r="17" fill="#1F2937"/>
+        <circle r="8" fill="#D1D5DB"/>
+        <circle r="3" fill="#6B7280"/>
+      </g>
+    </defs>
+
+    <symbol id="car-suv" viewBox="0 0 240 110">
+      <ellipse cx="120" cy="102" rx="104" ry="5" fill="#000" opacity=".08"/>
+      <path fill="currentColor" d="M18 84V58q1-11 15-13l26-4 22-20q5-4 13-4h76q9 0 15 6l21 21 14 3q10 2 10 13v24z"/>
+      <path fill="#DCE6F5" d="M70 42l17-16q3-3 8-3h30v19zM132 23h36q5 0 9 4l15 15h-60z"/>
+      <rect x="208" y="58" width="12" height="6" rx="3" fill="#FDE68A"/>
+      <use href="#wheel" x="62" y="86"/>
+      <use href="#wheel" x="180" y="86"/>
+    </symbol>
+
+    <symbol id="car-pickup" viewBox="0 0 240 110">
+      <ellipse cx="120" cy="102" rx="106" ry="5" fill="#000" opacity=".08"/>
+      <path fill="currentColor" d="M12 84V52h92l4-28q1-6 9-6h50q9 0 14 7l19 22 18 3q10 2 10 13v21z"/>
+      <path fill="#DCE6F5" d="M115 45l3-20q1-2 4-2h18v22zM146 23h22q4 0 7 3l16 19h-45z"/>
+      <rect x="12" y="48" width="92" height="5" rx="2" fill="#000" opacity=".15"/>
+      <rect x="212" y="60" width="12" height="6" rx="3" fill="#FDE68A"/>
+      <use href="#wheel" x="56" y="86"/>
+      <use href="#wheel" x="184" y="86"/>
+    </symbol>
+
+    <symbol id="car-van" viewBox="0 0 240 110">
+      <ellipse cx="120" cy="102" rx="106" ry="5" fill="#000" opacity=".08"/>
+      <path fill="currentColor" d="M14 84V30q0-14 14-14h146q11 0 18 9l22 26q12 3 12 15v18z"/>
+      <path fill="#DCE6F5" d="M28 26h36v20H28zM72 26h36v20H72zM116 26h36v20h-36zM160 26h16q6 0 10 5l13 15h-39z"/>
+      <rect x="210" y="62" width="12" height="6" rx="3" fill="#FDE68A"/>
+      <use href="#wheel" x="58" y="86"/>
+      <use href="#wheel" x="182" y="86"/>
+    </symbol>
+
+    <symbol id="car-compact" viewBox="0 0 240 110">
+      <ellipse cx="120" cy="102" rx="96" ry="5" fill="#000" opacity=".08"/>
+      <path fill="currentColor" d="M28 84V62q1-10 14-12l26-5 24-19q5-4 12-4h46q9 0 15 7l18 18 16 3q11 2 11 14v20z"/>
+      <path fill="#DCE6F5" d="M78 45l18-15q3-2 7-2h20v17zM130 28h18q5 0 9 4l13 13h-40z"/>
+      <rect x="198" y="60" width="12" height="6" rx="3" fill="#FDE68A"/>
+      <use href="#wheel" x="70" y="86"/>
+      <use href="#wheel" x="174" y="86"/>
+    </symbol>
+
+    <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></g></symbol>
+    <symbol id="i-plane" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></g></symbol>
+    <symbol id="i-wrench" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.2"/></g></symbol>
+    <symbol id="i-mountain" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" d="m8 3 4 8 5-5 5 15H2L8 3z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></g></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></g></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.6A8.5 8.5 0 1 1 21 11.5z"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></g></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M6 8v8M18 8v2a2 2 0 0 1-2 2H6"/></g></symbol>
+    <symbol id="i-fuel" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18M2 22h14M3 10h12"/><path d="M15 13h2a2 2 0 0 1 2 2v3a1.5 1.5 0 0 0 3 0V9l-3-3"/></g></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-facebook" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></g></symbol>
+    <symbol id="logo-mark" viewBox="0 0 32 32">
+      <rect width="32" height="32" rx="8" fill="#0B4FE0"/>
+      <path fill="#fff" d="M6 20v-3.5q0-1.6 1.6-2l2.6-.6 3-3.2q.7-.7 1.7-.7h5.2q1.1 0 1.8.8l2.6 3 1.6.4q1.3.3 1.3 1.6V20z"/>
+      <circle cx="11" cy="20.5" r="2.4" fill="#0B4FE0" stroke="#fff" stroke-width="1.4"/>
+      <circle cx="21.5" cy="20.5" r="2.4" fill="#0B4FE0" stroke="#fff" stroke-width="1.4"/>
+    </symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- 1. Navbar / header -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="#home" class="logo" aria-label="TimorDrive home">
+        <svg class="logo__mark" aria-hidden="true"><use href="#logo-mark"/></svg>
+        <span class="logo__text">Timor<span>Drive</span></span>
+      </a>
+
+      <nav class="nav" id="nav" aria-label="Main">
+        <ul class="nav__list">
+          <li><a href="#home" class="nav__link is-active">Home</a></li>
+          <li><a href="#about" class="nav__link">About us</a></li>
+          <li><a href="#cars" class="nav__link">Our cars</a></li>
+          <li><a href="#why" class="nav__link">Why us</a></li>
+          <li><a href="#contact" class="nav__link">Contact</a></li>
+        </ul>
+        <a href="#contact" class="btn btn--primary nav__cta-mobile">Book a car</a>
+      </nav>
+
+      <div class="header__actions">
+        <a href="tel:+67077000000" class="header__phone">
+          <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>
+          +670 7700 0000
+        </a>
+        <a href="#contact" class="btn btn--primary header__cta">Book a car</a>
+        <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+          <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- 2. Hero -->
+    <section class="hero" id="home">
+      <div class="container hero__inner">
+        <div class="hero__content reveal">
+          <p class="overline">Car rental in Dili and across Timor-Leste</p>
+          <h1 class="hero__title">Rent a reliable car <span>for every road</span></h1>
+          <p class="hero__text">Sedans for the city, 4x4s for the mountains, vans for groups. Clean, serviced cars with clear daily prices and delivery to your hotel or the airport.</p>
+          <div class="hero__buttons">
+            <a href="#cars" class="btn btn--primary btn--lg">See our cars</a>
+            <a href="#contact" class="btn btn--secondary btn--lg">Ask for a quote</a>
+          </div>
+          <ul class="trust">
+            <li class="trust__item">
+              <svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>
+              <div><strong>Insured</strong><span>Every rental</span></div>
+            </li>
+            <li class="trust__item">
+              <svg class="icon" aria-hidden="true"><use href="#i-plane"/></svg>
+              <div><strong>Airport pickup</strong><span>Nicolau Lobato</span></div>
+            </li>
+            <li class="trust__item">
+              <svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>
+              <div><strong>7 days</strong><span>A week</span></div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="hero__visual reveal" aria-hidden="true">
+          <svg class="hero__hills" viewBox="0 0 600 260" preserveAspectRatio="none">
+            <path d="M0 200 L90 120 L160 170 L260 70 L360 160 L440 100 L600 190 V260 H0Z" fill="#DCE6F5"/>
+            <path d="M0 230 L120 170 L220 210 L330 150 L450 200 L600 160 V260 H0Z" fill="#C9D8F0"/>
+          </svg>
+          <svg class="hero__sun" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="#FDE68A"/></svg>
+          <svg class="hero__car hero__car--back"><use href="#car-pickup"/></svg>
+          <svg class="hero__car hero__car--front"><use href="#car-suv"/></svg>
+        </div>
+      </div>
+
+      <!-- Quick booking panel -->
+      <div class="container">
+        <form class="search reveal" id="searchForm" aria-label="Check availability">
+          <div class="field">
+            <label for="sLocation">Pickup location</label>
+            <select id="sLocation" name="location">
+              <option>Dili city</option>
+              <option>Dili airport (Nicolau Lobato)</option>
+              <option>Baucau</option>
+              <option>Hotel delivery in Dili</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="sStart">Pickup date</label>
+            <input type="date" id="sStart" name="start" required>
+          </div>
+          <div class="field">
+            <label for="sEnd">Return date</label>
+            <input type="date" id="sEnd" name="end" required>
+          </div>
+          <div class="field">
+            <label for="sType">Car type</label>
+            <select id="sType" name="type">
+              <option value="all">Any type</option>
+              <option value="suv">SUV</option>
+              <option value="pickup">4x4 pickup</option>
+              <option value="van">Van and MPV</option>
+              <option value="compact">Compact</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn--primary search__btn">Check cars</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 3. About us / our story -->
+    <section class="section about" id="about">
+      <div class="container about__inner">
+        <div class="about__media reveal">
+          <div class="about__card about__card--main">
+            <svg class="about__car" aria-hidden="true"><use href="#car-pickup"/></svg>
+            <p>Our first car was one Toyota Hilux, rented to aid workers driving to Maubisse.</p>
+          </div>
+          <div class="about__card about__card--stat">
+            <strong>2016</strong>
+            <span>Started in Dili</span>
+          </div>
+        </div>
+
+        <div class="about__content reveal">
+          <p class="overline">About us</p>
+          <h2 class="section__title">A local team that knows the roads</h2>
+          <p>TimorDrive started in Dili in 2016 with one pickup and a simple idea: give visitors and local businesses a car they can trust on Timor-Leste's roads, from the Dili seafront to the hills of Ermera and the coast road to Com.</p>
+          <p>We are a family-run company. We service every car in our own workshop, check it before each rental, and answer the phone ourselves. Many of our customers are NGOs, government contractors and families visiting home, and most of them come back.</p>
+          <ul class="stats">
+            <li><strong data-count="45">0</strong><span>Cars in our fleet</span></li>
+            <li><strong data-count="3200" data-suffix="+">0</strong><span>Rentals completed</span></li>
+            <li><strong data-count="13">0</strong><span>Municipalities driven</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Car collection -->
+    <section class="section section--alt cars" id="cars">
+      <div class="container">
+        <div class="section__head reveal">
+          <div>
+            <p class="overline">Our cars</p>
+            <h2 class="section__title">Choose a car for your trip</h2>
+            <p class="section__lead">Prices are per day in US dollars and include insurance and unlimited kilometres. Weekly and monthly rentals get a lower rate.</p>
+          </div>
+          <div class="filters" role="tablist" aria-label="Filter cars by type">
+            <button class="filter is-active" role="tab" aria-selected="true" data-filter="all">All</button>
+            <button class="filter" role="tab" aria-selected="false" data-filter="suv">SUV</button>
+            <button class="filter" role="tab" aria-selected="false" data-filter="pickup">4x4 pickup</button>
+            <button class="filter" role="tab" aria-selected="false" data-filter="van">Van and MPV</button>
+            <button class="filter" role="tab" aria-selected="false" data-filter="compact">Compact</button>
+          </div>
+        </div>
+
+        <div class="car-grid" id="carGrid">
+          <!-- Cards are rendered by js/main.js from the CARS list -->
+        </div>
+        <p class="cars__empty" id="carsEmpty" hidden>No cars of this type right now. Contact us and we will find one.</p>
+      </div>
+    </section>
+
+    <!-- 5. Why choose us -->
+    <section class="section why" id="why">
+      <div class="container">
+        <div class="section__head section__head--center reveal">
+          <p class="overline">Why choose us</p>
+          <h2 class="section__title">What you get with every rental</h2>
+        </div>
+
+        <div class="features">
+          <article class="feature reveal">
+            <span class="feature__icon"><svg class="icon" aria-hidden="true"><use href="#i-wrench"/></svg></span>
+            <h3>Serviced cars</h3>
+            <p>Each car is checked in our workshop before it goes out: tyres, brakes, oil and air conditioning.</p>
+          </article>
+          <article class="feature reveal">
+            <span class="feature__icon"><svg class="icon" aria-hidden="true"><use href="#i-tag"/></svg></span>
+            <h3>Clear prices</h3>
+            <p>The daily price includes insurance and unlimited kilometres. No fees added at the counter.</p>
+          </article>
+          <article class="feature reveal">
+            <span class="feature__icon"><svg class="icon" aria-hidden="true"><use href="#i-mountain"/></svg></span>
+            <h3>Ready for the hills</h3>
+            <p>Our 4x4s handle the roads to Maubisse, Atauro ferry runs and the south coast in the wet season.</p>
+          </article>
+          <article class="feature reveal">
+            <span class="feature__icon"><svg class="icon" aria-hidden="true"><use href="#i-plane"/></svg></span>
+            <h3>Free delivery in Dili</h3>
+            <p>We bring the car to the airport, your hotel or your office, and collect it when you are done.</p>
+          </article>
+          <article class="feature reveal">
+            <span class="feature__icon"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg></span>
+            <h3>Drivers available</h3>
+            <p>Need someone who knows the way? Add a local driver who speaks Tetum, English and Portuguese.</p>
+          </article>
+          <article class="feature reveal">
+            <span class="feature__icon"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg></span>
+            <h3>Help on the road</h3>
+            <p>Call or WhatsApp us at any hour. If a car has a problem, we send a replacement.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Contact / call to action -->
+    <section class="section contact" id="contact">
+      <div class="container">
+        <div class="cta-banner reveal">
+          <div class="cta-banner__text">
+            <p class="overline overline--light">Book your car</p>
+            <h2>Tell us your dates and we will reply within the hour</h2>
+            <p>Send the form, call us, or message us on WhatsApp. We confirm the car, the price and where to meet you.</p>
+
+            <ul class="contact-list">
+              <li>
+                <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>
+                <div><strong>Phone</strong><a href="tel:+67077000000">+670 7700 0000</a></div>
+              </li>
+              <li>
+                <svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>
+                <div><strong>WhatsApp</strong><a href="https://wa.me/67077000000" target="_blank" rel="noopener">Message us</a></div>
+              </li>
+              <li>
+                <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>
+                <div><strong>Email</strong><a href="mailto:hello@timordrive.example">hello@timordrive.example</a></div>
+              </li>
+              <li>
+                <svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>
+                <div><strong>Office</strong><span>Avenida de Portugal, Dili. Open 7:00 to 19:00, every day</span></div>
+              </li>
+            </ul>
+          </div>
+
+          <form class="booking" id="bookingForm" novalidate>
+            <h3>Booking request</h3>
+            <div class="booking__row">
+              <div class="field">
+                <label for="bName">Full name</label>
+                <input type="text" id="bName" name="name" autocomplete="name" required>
+              </div>
+              <div class="field">
+                <label for="bPhone">Phone or WhatsApp</label>
+                <input type="tel" id="bPhone" name="phone" autocomplete="tel" required>
+              </div>
+            </div>
+            <div class="field">
+              <label for="bEmail">Email</label>
+              <input type="email" id="bEmail" name="email" autocomplete="email">
+            </div>
+            <div class="field">
+              <label for="bCar">Car</label>
+              <select id="bCar" name="car">
+                <option value="">Not sure yet</option>
+              </select>
+            </div>
+            <div class="booking__row">
+              <div class="field">
+                <label for="bStart">Pickup date</label>
+                <input type="date" id="bStart" name="start" required>
+              </div>
+              <div class="field">
+                <label for="bEnd">Return date</label>
+                <input type="date" id="bEnd" name="end" required>
+              </div>
+            </div>
+            <div class="field">
+              <label for="bMessage">Message (optional)</label>
+              <textarea id="bMessage" name="message" rows="3" placeholder="Pickup place, driver needed, number of passengers"></textarea>
+            </div>
+            <p class="booking__estimate" id="estimate" aria-live="polite"></p>
+            <button type="submit" class="btn btn--primary btn--block btn--lg">
+              Send request on WhatsApp
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </button>
+            <p class="booking__status" id="bookingStatus" role="status"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 7. Footer -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <a href="#home" class="logo logo--light" aria-label="TimorDrive home">
+          <svg class="logo__mark" aria-hidden="true"><use href="#logo-mark"/></svg>
+          <span class="logo__text">Timor<span>Drive</span></span>
+        </a>
+        <p>Car, 4x4 and van rental in Dili and across Timor-Leste since 2016.</p>
+        <div class="socials">
+          <a href="#" aria-label="Facebook"><svg class="icon" aria-hidden="true"><use href="#i-facebook"/></svg></a>
+          <a href="#" aria-label="Instagram"><svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg></a>
+          <a href="https://wa.me/67077000000" aria-label="WhatsApp" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg></a>
+        </div>
+      </div>
+
+      <div class="footer__col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#about">About us</a></li>
+          <li><a href="#why">Why us</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>Rent</h4>
+        <ul>
+          <li><a href="#cars" data-filter-link="suv">SUVs</a></li>
+          <li><a href="#cars" data-filter-link="pickup">4x4 pickups</a></li>
+          <li><a href="#cars" data-filter-link="van">Vans and MPVs</a></li>
+          <li><a href="#cars" data-filter-link="compact">Compact cars</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:+67077000000">+670 7700 0000</a></li>
+          <li><a href="mailto:hello@timordrive.example">hello@timordrive.example</a></li>
+          <li>Avenida de Portugal, Dili</li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer__bottom">
+      <p>&copy; <span id="year">2026</span> TimorDrive. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
